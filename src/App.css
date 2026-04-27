@@ -1,0 +1,84 @@
+/* src/App.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: #080a0f;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(0, 225, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(0, 255, 136, 0.03) 0%, transparent 50%);
+  color: #a0aebf;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* Typography */
+.mono { font-family: 'JetBrains Mono', monospace; }
+.text-white { color: #ffffff; }
+.text-green { color: #00ff88; text-shadow: 0 0 10px rgba(0,255,136,0.2); }
+.text-red { color: #ff3333; text-shadow: 0 0 10px rgba(255,51,51,0.2); }
+.text-blue { color: #00e1ff; text-shadow: 0 0 10px rgba(0,225,255,0.2); }
+.text-yellow { color: #f1c40f; text-shadow: 0 0 10px rgba(241,196,15,0.2); }
+
+.dashboard { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+
+/* Navbar */
+.nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 2rem;
+}
+.logo { font-size: 1.5rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 10px; }
+.pulse-dot {
+  width: 10px; height: 10px; background-color: #00ff88; border-radius: 50%;
+  box-shadow: 0 0 10px #00ff88; animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* Hero Metrics */
+.hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.metric-card {
+  background: rgba(20, 24, 34, 0.6); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;
+}
+.metric-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #6b7a90; margin-bottom: 0.5rem; }
+.metric-value { font-size: 2rem; font-weight: 700; color: #fff; }
+
+/* Main Content Grid */
+.main-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; }
+@media(max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+.panel {
+  background: rgba(20, 24, 34, 0.4); border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 16px; padding: 1.5rem;
+}
+.panel-header { font-size: 1.1rem; font-weight: 600; color: #fff; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px;}
+
+/* Trade Boxes */
+.trade-box {
+  background: rgba(10, 12, 18, 0.8); border-radius: 8px; padding: 1.2rem;
+  border-left: 4px solid #474d57; margin-bottom: 1rem; display: flex; justify-content: space-between;
+}
+.box-buy { border-left-color: #00ff88; }
+.box-sell { border-left-color: #ff3333; }
+.box-pending { border-left-color: #f1c40f; }
+
+.trade-row { display: flex; flex-direction: column; gap: 5px; }
+.label { font-size: 0.8rem; color: #6b7a90; text-transform: uppercase; }
+.value { font-size: 1.1rem; font-weight: 600; }
+
+.badge {
+  padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 800; background: rgba(255,255,255,0.1); color: white;
+}
+.badge.buy { background: rgba(0, 255, 136, 0.1); color: #00ff88; }
+.badge.sell { background: rgba(255, 51, 51, 0.1); color: #ff3333; }
+
+.history-list { max-height: 400px; overflow-y: auto; padding-right: 10px; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2b3139; border-radius: 4px; }

@@ -1,0 +1,169 @@
+/* --- APP.CSS --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  --bg-dark: #0b0e14;
+  --card-bg: #151a25;
+  --accent-blue: #00e1ff;
+  --profit-green: #00ff88;
+  --loss-red: #ff4747;
+  --text-main: #ffffff;
+  --text-muted: #8b9eb7;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #2a3441;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.title-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.live-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--profit-green);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--profit-green);
+  animation: pulse 1.5s infinite;
+}
+
+.title-container h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.balance-wrapper {
+  text-align: right;
+}
+
+.balance-label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.balance-amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  text-shadow: 0 0 20px rgba(0, 225, 255, 0.3);
+  margin: 0;
+}
+
+/* Grid Layout */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid #2a3441;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.card-title {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Trade Boxes */
+.trade-box {
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--accent-blue);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.trade-box:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.05);
+}
+
+.trade-box.BUY { border-left-color: var(--profit-green); }
+.trade-box.SELL { border-left-color: var(--loss-red); }
+.trade-box.ACTIVE { border-left-color: #f1c40f; }
+
+.trade-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+.trade-label { color: var(--text-muted); }
+.trade-value { font-weight: 600; letter-spacing: 0.5px; }
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.badge.BUY { background: rgba(0, 255, 136, 0.1); color: var(--profit-green); }
+.badge.SELL { background: rgba(255, 71, 71, 0.1); color: var(--loss-red); }
+
+.text-green { color: var(--profit-green); }
+.text-red { color: var(--loss-red); }
+
+/* History Scroll Area */
+.history-container {
+  max-height: 450px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2rem 0;
+  font-style: italic;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a3441; border-radius: 10px; }
+
+@keyframes pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.2); }
+  100% { opacity: 1; transform: scale(1); }
+}

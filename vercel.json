@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/state",
+      "destination": "http://89.106.84.9:2026/api/state"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
